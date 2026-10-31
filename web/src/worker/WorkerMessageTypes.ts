@@ -39,6 +39,10 @@ import type {
 	GetGameObjectInfoByNameResult,
 } from '../messages/getGameObjectInfoByName';
 import type {
+	GetRoomInfoByNameRequest,
+	GetRoomInfoByNameResult,
+} from '../messages/getRoomInfoByName';
+import type {
 	GetSoundInfoByNameRequest,
 	GetSoundInfoByNameResult,
 } from '../messages/getSoundInfoByName';
@@ -89,6 +93,7 @@ export type WorkerRequest = {
 		| GetGameObjectInfoByNameRequest
 		| GetSoundInfoByNameRequest
 		| GetSpriteInfoByNameRequest
+		| GetRoomInfoByNameRequest
 		| GetTexturePageInfoByIdRequest;
 };
 
@@ -109,6 +114,7 @@ export type AllResults =
 	| GetGameObjectInfoByNameResult
 	| GetSoundInfoByNameResult
 	| GetSpriteInfoByNameResult
+	| GetRoomInfoByNameResult
 	| GetTexturePageInfoByIdResult;
 /* eslint-enable */
 

@@ -11,6 +11,7 @@ import {
 import {EntriesListInfoSchema} from '../messages/getEntriesByModelType';
 import {ExtensionInfoSchema} from '../messages/getExtensionInfoByName';
 import {GameObjectInfoSchema} from '../messages/getGameObjectInfoByName';
+import {RoomInfoSchema} from '../messages/getRoomInfoByName';
 import {SoundInfoSchema} from '../messages/getSoundInfoByName';
 import {SpriteInfoSchema} from '../messages/getSpriteInfoByName';
 import {TexturePageInfoSchema} from '../messages/getTexturePageInfoById';
@@ -209,6 +210,19 @@ async function onMessage(port: MessagePort, request: WorkerRequest) {
 					result: SoundInfoSchema.parse(
 						JSON.parse(
 							dotNet.exports.UndertaleModToolWASM.Program.GetSoundInfoByName(
+								request.message.name,
+							),
+						),
+					),
+				});
+				break;
+
+			case 'getRoomInfoByName':
+				reply({
+					status: 'FINISHED',
+					result: RoomInfoSchema.parse(
+						JSON.parse(
+							dotNet.exports.UndertaleModToolWASM.Program.GetRoomInfoByName(
 								request.message.name,
 							),
 						),

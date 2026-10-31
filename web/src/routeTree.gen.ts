@@ -18,6 +18,7 @@ import { Route as AppExtensionsRouteImport } from './routes/_app/extensions'
 import { Route as AppGeneralInfoRouteImport } from './routes/_app/general-info'
 import { Route as AppGlobalInitRouteImport } from './routes/_app/global-init'
 import { Route as AppObjectsRouteImport } from './routes/_app/objects'
+import { Route as AppRoomsRouteImport } from './routes/_app/rooms'
 import { Route as AppSoundsRouteImport } from './routes/_app/sounds'
 import { Route as AppSpritesRouteImport } from './routes/_app/sprites'
 import { Route as AppTexturePagesRouteImport } from './routes/_app/texture-pages'
@@ -34,7 +35,7 @@ import { Route as AppObjectsNameRouteImport } from './routes/_app/objects.$name'
 import { Route as AppParticleSystemEmittersIndexRouteImport } from './routes/_app/particle-system-emitters.index'
 import { Route as AppParticleSystemsIndexRouteImport } from './routes/_app/particle-systems.index'
 import { Route as AppPathsIndexRouteImport } from './routes/_app/paths.index'
-import { Route as AppRoomsIndexRouteImport } from './routes/_app/rooms.index'
+import { Route as AppRoomsNameRouteImport } from './routes/_app/rooms.$name'
 import { Route as AppScriptsIndexRouteImport } from './routes/_app/scripts.index'
 import { Route as AppShadersIndexRouteImport } from './routes/_app/shaders.index'
 import { Route as AppSoundsNameRouteImport } from './routes/_app/sounds.$name'
@@ -88,6 +89,11 @@ const AppGlobalInitRoute = AppGlobalInitRouteImport.update({
 const AppObjectsRoute = AppObjectsRouteImport.update({
   id: '/objects',
   path: '/objects',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppRoomsRoute = AppRoomsRouteImport.update({
+  id: '/rooms',
+  path: '/rooms',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AppSoundsRoute = AppSoundsRouteImport.update({
@@ -171,10 +177,10 @@ const AppPathsIndexRoute = AppPathsIndexRouteImport.update({
   path: '/paths/',
   getParentRoute: () => AppRouteRoute,
 } as any)
-const AppRoomsIndexRoute = AppRoomsIndexRouteImport.update({
-  id: '/rooms/',
-  path: '/rooms/',
-  getParentRoute: () => AppRouteRoute,
+const AppRoomsNameRoute = AppRoomsNameRouteImport.update({
+  id: '/$name',
+  path: '/$name',
+  getParentRoute: () => AppRoomsRoute,
 } as any)
 const AppScriptsIndexRoute = AppScriptsIndexRouteImport.update({
   id: '/scripts/',
@@ -236,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/general-info': typeof AppGeneralInfoRoute
   '/global-init': typeof AppGlobalInitRoute
   '/objects': typeof AppObjectsRouteWithChildren
+  '/rooms': typeof AppRoomsRouteWithChildren
   '/sounds': typeof AppSoundsRouteWithChildren
   '/sprites': typeof AppSpritesRouteWithChildren
   '/texture-pages': typeof AppTexturePagesRouteWithChildren
@@ -244,6 +251,7 @@ export interface FileRoutesByFullPath {
   '/embedded-textures/$id': typeof AppEmbeddedTexturesIdRoute
   '/extensions/$name': typeof AppExtensionsNameRoute
   '/objects/$name': typeof AppObjectsNameRoute
+  '/rooms/$name': typeof AppRoomsNameRoute
   '/sounds/$name': typeof AppSoundsNameRoute
   '/sprites/$name': typeof AppSpritesNameRoute
   '/texture-pages/$id': typeof AppTexturePagesIdRoute
@@ -255,7 +263,6 @@ export interface FileRoutesByFullPath {
   '/particle-system-emitters/': typeof AppParticleSystemEmittersIndexRoute
   '/particle-systems/': typeof AppParticleSystemsIndexRoute
   '/paths/': typeof AppPathsIndexRoute
-  '/rooms/': typeof AppRoomsIndexRoute
   '/scripts/': typeof AppScriptsIndexRoute
   '/shaders/': typeof AppShadersIndexRoute
   '/strings/': typeof AppStringsIndexRoute
@@ -273,6 +280,7 @@ export interface FileRoutesByTo {
   '/general-info': typeof AppGeneralInfoRoute
   '/global-init': typeof AppGlobalInitRoute
   '/objects': typeof AppObjectsRouteWithChildren
+  '/rooms': typeof AppRoomsRouteWithChildren
   '/sounds': typeof AppSoundsRouteWithChildren
   '/sprites': typeof AppSpritesRouteWithChildren
   '/texture-pages': typeof AppTexturePagesRouteWithChildren
@@ -281,6 +289,7 @@ export interface FileRoutesByTo {
   '/embedded-textures/$id': typeof AppEmbeddedTexturesIdRoute
   '/extensions/$name': typeof AppExtensionsNameRoute
   '/objects/$name': typeof AppObjectsNameRoute
+  '/rooms/$name': typeof AppRoomsNameRoute
   '/sounds/$name': typeof AppSoundsNameRoute
   '/sprites/$name': typeof AppSpritesNameRoute
   '/texture-pages/$id': typeof AppTexturePagesIdRoute
@@ -292,7 +301,6 @@ export interface FileRoutesByTo {
   '/particle-system-emitters': typeof AppParticleSystemEmittersIndexRoute
   '/particle-systems': typeof AppParticleSystemsIndexRoute
   '/paths': typeof AppPathsIndexRoute
-  '/rooms': typeof AppRoomsIndexRoute
   '/scripts': typeof AppScriptsIndexRoute
   '/shaders': typeof AppShadersIndexRoute
   '/strings': typeof AppStringsIndexRoute
@@ -312,6 +320,7 @@ export interface FileRoutesById {
   '/_app/general-info': typeof AppGeneralInfoRoute
   '/_app/global-init': typeof AppGlobalInitRoute
   '/_app/objects': typeof AppObjectsRouteWithChildren
+  '/_app/rooms': typeof AppRoomsRouteWithChildren
   '/_app/sounds': typeof AppSoundsRouteWithChildren
   '/_app/sprites': typeof AppSpritesRouteWithChildren
   '/_app/texture-pages': typeof AppTexturePagesRouteWithChildren
@@ -320,6 +329,7 @@ export interface FileRoutesById {
   '/_app/embedded-textures/$id': typeof AppEmbeddedTexturesIdRoute
   '/_app/extensions/$name': typeof AppExtensionsNameRoute
   '/_app/objects/$name': typeof AppObjectsNameRoute
+  '/_app/rooms/$name': typeof AppRoomsNameRoute
   '/_app/sounds/$name': typeof AppSoundsNameRoute
   '/_app/sprites/$name': typeof AppSpritesNameRoute
   '/_app/texture-pages/$id': typeof AppTexturePagesIdRoute
@@ -331,7 +341,6 @@ export interface FileRoutesById {
   '/_app/particle-system-emitters/': typeof AppParticleSystemEmittersIndexRoute
   '/_app/particle-systems/': typeof AppParticleSystemsIndexRoute
   '/_app/paths/': typeof AppPathsIndexRoute
-  '/_app/rooms/': typeof AppRoomsIndexRoute
   '/_app/scripts/': typeof AppScriptsIndexRoute
   '/_app/shaders/': typeof AppShadersIndexRoute
   '/_app/strings/': typeof AppStringsIndexRoute
@@ -351,6 +360,7 @@ export interface FileRouteTypes {
     | '/general-info'
     | '/global-init'
     | '/objects'
+    | '/rooms'
     | '/sounds'
     | '/sprites'
     | '/texture-pages'
@@ -359,6 +369,7 @@ export interface FileRouteTypes {
     | '/embedded-textures/$id'
     | '/extensions/$name'
     | '/objects/$name'
+    | '/rooms/$name'
     | '/sounds/$name'
     | '/sprites/$name'
     | '/texture-pages/$id'
@@ -370,7 +381,6 @@ export interface FileRouteTypes {
     | '/particle-system-emitters/'
     | '/particle-systems/'
     | '/paths/'
-    | '/rooms/'
     | '/scripts/'
     | '/shaders/'
     | '/strings/'
@@ -388,6 +398,7 @@ export interface FileRouteTypes {
     | '/general-info'
     | '/global-init'
     | '/objects'
+    | '/rooms'
     | '/sounds'
     | '/sprites'
     | '/texture-pages'
@@ -396,6 +407,7 @@ export interface FileRouteTypes {
     | '/embedded-textures/$id'
     | '/extensions/$name'
     | '/objects/$name'
+    | '/rooms/$name'
     | '/sounds/$name'
     | '/sprites/$name'
     | '/texture-pages/$id'
@@ -407,7 +419,6 @@ export interface FileRouteTypes {
     | '/particle-system-emitters'
     | '/particle-systems'
     | '/paths'
-    | '/rooms'
     | '/scripts'
     | '/shaders'
     | '/strings'
@@ -426,6 +437,7 @@ export interface FileRouteTypes {
     | '/_app/general-info'
     | '/_app/global-init'
     | '/_app/objects'
+    | '/_app/rooms'
     | '/_app/sounds'
     | '/_app/sprites'
     | '/_app/texture-pages'
@@ -434,6 +446,7 @@ export interface FileRouteTypes {
     | '/_app/embedded-textures/$id'
     | '/_app/extensions/$name'
     | '/_app/objects/$name'
+    | '/_app/rooms/$name'
     | '/_app/sounds/$name'
     | '/_app/sprites/$name'
     | '/_app/texture-pages/$id'
@@ -445,7 +458,6 @@ export interface FileRouteTypes {
     | '/_app/particle-system-emitters/'
     | '/_app/particle-systems/'
     | '/_app/paths/'
-    | '/_app/rooms/'
     | '/_app/scripts/'
     | '/_app/shaders/'
     | '/_app/strings/'
@@ -523,6 +535,13 @@ declare module '@tanstack/react-router' {
       path: '/objects'
       fullPath: '/objects'
       preLoaderRoute: typeof AppObjectsRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/rooms': {
+      id: '/_app/rooms'
+      path: '/rooms'
+      fullPath: '/rooms'
+      preLoaderRoute: typeof AppRoomsRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/_app/sounds': {
@@ -637,12 +656,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPathsIndexRouteImport
       parentRoute: typeof AppRouteRoute
     }
-    '/_app/rooms/': {
-      id: '/_app/rooms/'
-      path: '/rooms'
-      fullPath: '/rooms/'
-      preLoaderRoute: typeof AppRoomsIndexRouteImport
-      parentRoute: typeof AppRouteRoute
+    '/_app/rooms/$name': {
+      id: '/_app/rooms/$name'
+      path: '/$name'
+      fullPath: '/rooms/$name'
+      preLoaderRoute: typeof AppRoomsNameRouteImport
+      parentRoute: typeof AppRoomsRoute
     }
     '/_app/scripts/': {
       id: '/_app/scripts/'
@@ -774,6 +793,18 @@ const AppObjectsRouteWithChildren = AppObjectsRoute._addFileChildren(
   AppObjectsRouteChildren,
 )
 
+interface AppRoomsRouteChildren {
+  AppRoomsNameRoute: typeof AppRoomsNameRoute
+}
+
+const AppRoomsRouteChildren: AppRoomsRouteChildren = {
+  AppRoomsNameRoute: AppRoomsNameRoute,
+}
+
+const AppRoomsRouteWithChildren = AppRoomsRoute._addFileChildren(
+  AppRoomsRouteChildren,
+)
+
 interface AppSoundsRouteChildren {
   AppSoundsNameRoute: typeof AppSoundsNameRoute
 }
@@ -818,6 +849,7 @@ interface AppRouteRouteChildren {
   AppGeneralInfoRoute: typeof AppGeneralInfoRoute
   AppGlobalInitRoute: typeof AppGlobalInitRoute
   AppObjectsRoute: typeof AppObjectsRouteWithChildren
+  AppRoomsRoute: typeof AppRoomsRouteWithChildren
   AppSoundsRoute: typeof AppSoundsRouteWithChildren
   AppSpritesRoute: typeof AppSpritesRouteWithChildren
   AppTexturePagesRoute: typeof AppTexturePagesRouteWithChildren
@@ -829,7 +861,6 @@ interface AppRouteRouteChildren {
   AppParticleSystemEmittersIndexRoute: typeof AppParticleSystemEmittersIndexRoute
   AppParticleSystemsIndexRoute: typeof AppParticleSystemsIndexRoute
   AppPathsIndexRoute: typeof AppPathsIndexRoute
-  AppRoomsIndexRoute: typeof AppRoomsIndexRoute
   AppScriptsIndexRoute: typeof AppScriptsIndexRoute
   AppShadersIndexRoute: typeof AppShadersIndexRoute
   AppStringsIndexRoute: typeof AppStringsIndexRoute
@@ -847,6 +878,7 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppGeneralInfoRoute: AppGeneralInfoRoute,
   AppGlobalInitRoute: AppGlobalInitRoute,
   AppObjectsRoute: AppObjectsRouteWithChildren,
+  AppRoomsRoute: AppRoomsRouteWithChildren,
   AppSoundsRoute: AppSoundsRouteWithChildren,
   AppSpritesRoute: AppSpritesRouteWithChildren,
   AppTexturePagesRoute: AppTexturePagesRouteWithChildren,
@@ -858,7 +890,6 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppParticleSystemEmittersIndexRoute: AppParticleSystemEmittersIndexRoute,
   AppParticleSystemsIndexRoute: AppParticleSystemsIndexRoute,
   AppPathsIndexRoute: AppPathsIndexRoute,
-  AppRoomsIndexRoute: AppRoomsIndexRoute,
   AppScriptsIndexRoute: AppScriptsIndexRoute,
   AppShadersIndexRoute: AppShadersIndexRoute,
   AppStringsIndexRoute: AppStringsIndexRoute,

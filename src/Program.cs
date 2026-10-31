@@ -593,6 +593,25 @@ public partial class Program
     }
 
     [JSExport]
+    public static string GetRoomInfoByName(string name)
+    {
+        UndertaleData gameData = DataHolder.GetNonNullData();
+
+        int index = gameData.Rooms.IndexOfName(name);
+        UndertaleRoom room = gameData.Rooms[index];
+
+        RoomInfo roomInfo = new()
+        {
+            Id = index,
+            Width = room.Width,
+            Height = room.Height,
+            Persistent = room.Persistent,
+        };
+
+        return JsonSerializer.Serialize(roomInfo, RoomInfoContext.Default.RoomInfo);
+    }
+
+    [JSExport]
     public static string GetExtensionInfoByName(string name)
     {
         UndertaleData gameData = DataHolder.GetNonNullData();
