@@ -85,12 +85,19 @@ function RouteComponent() {
 
 						<Table.Tbody>
 							{options.map((option) => {
+								let value = option.Value;
+								if (!showRawValues) {
+									try {
+										value = atob(option.Value);
+									} catch {
+										// Values should be base64 encoded
+									}
+								}
+
 								return (
 									<Table.Tr key={option.Name}>
 										<Table.Td>{option.Name}</Table.Td>
-										<Table.Td className="break-word">
-											{showRawValues ? option.Value : atob(option.Value)}
-										</Table.Td>
+										<Table.Td className="break-word">{value}</Table.Td>
 										<Table.Td>{OptionKindValues[option.Kind]}</Table.Td>
 									</Table.Tr>
 								);
